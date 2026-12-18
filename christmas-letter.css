@@ -1,0 +1,171 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    overflow-x: hidden;
+}
+
+div {
+    margin: 0 auto;
+}
+p {
+    margin: 0 auto;
+}
+
+.title {
+    font-family: "Mountains of Christmas", cursive;
+    font-size: clamp(2.5rem, 13vw, 6rem);   /* scales with screen width */
+    line-height: 1.1;
+    text-align: center;
+    overflow-wrap: break-word;
+    color: #c58baa;
+    border: 5px solid #d5e9f8;
+    background-color: #d5e9f8;
+    width: min(100%, 600px);                /* fills small screens, capped on big ones */
+    padding: 16px;
+    border-radius: 20px;
+    margin-top: 30px;
+}
+
+.author {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.4rem, 6vw, 1.9rem);
+    text-align: center;
+    color: #c58baa;
+    margin-top: 20px;
+}
+
+.song-title {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.4rem, 6vw, 1.9rem);
+    text-align: center;
+    color: #344767;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+.vinyl {
+    position: relative;
+    display: block;
+    margin: 20px auto;
+    width: min(70vw, 220px);                /* shrinks on small screens */
+    aspect-ratio: 1;
+    height: auto;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    background:
+        radial-gradient(circle,
+            #fff9fc 0 6px,
+            #c58baa 7px 40px,
+            transparent 41px),
+        conic-gradient(
+            transparent 0 40deg, #fff6 60deg,
+            transparent 80deg 220deg,
+            #fff6 240deg, transparent 260deg),
+        repeating-radial-gradient(circle,
+            #222 0 3px, #3a3a3a 4px);
+    animation: spin 3s linear infinite;
+    animation-play-state: paused;
+}
+.vinyl.playing {
+    animation-play-state: running;
+}
+
+/* shine overlay (fixed the stray comma that broke this gradient) */
+.vinyl::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        transparent, #fff5, transparent 25%,
+        transparent 50%, #fff5 75%, transparent);
+}
+
+/* album photo in the center (now scales with the record) */
+.vinyl::before {
+    content: "";
+    position: absolute;
+    inset: 23%;
+    border-radius: 50%;
+    background: url("Last Christmas photo.jpg") center/cover;
+}
+
+.gift {
+    text-align: center;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.snowflake {
+    position: fixed;
+    top: -40px;
+    color: #9cc9ee;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+}
+
+.audio {
+    display: block;
+    width: min(100%, 320px);
+    margin: 30px auto 0;
+}
+
+.letter {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.3rem, 5vw, 1.7rem);
+    line-height: 1.4;
+    text-align: center;
+    color: #344767;
+    width: min(100%, 700px);       /* full width on phones, capped on desktop */
+    margin: 30px auto;
+    padding: clamp(16px, 5vw, 30px);
+    background-color: rgb(167, 219, 228);
+    border: 3px dashed #344767;
+    border-radius: 16px;
+    overflow-wrap: break-word;
+}
+
+.letter span {
+    display: block;
+    margin-bottom: 1.5em;
+}
+
+.letter span:last-child {
+    margin-bottom: 0;
+}
+.gift{
+    text-align: center;
+    margin-top: 50px;
+}
+.gift{
+    display:block;
+    margin: 0 auto;
+    font-size: 50px;
+}
+body{
+    background-color: #fff9fc;
+}
